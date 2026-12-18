@@ -1,0 +1,282 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enchanted Echoes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#352453,#0b1026 80%);color:#fff5dc;font:16px system-ui,sans-serif;min-height:100vh}
+main{max-width:1160px;margin:auto;padding:12px 3% 24px}
+nav,header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav,footer{font-size:14px;color:#cec3ec}
+a,button{color:inherit}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+button{background:#292344;border:1px solid #736494;border-radius:20px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:2px}
+button:hover:enabled{filter:brightness(1.18)}
+header{margin:14px 0}
+h1,h2{font-family:Georgia,serif;margin:0;color:#ffe4a5}
+h1{font-size:clamp(27px,4vw,46px);letter-spacing:-1px;text-shadow:0 2px 18px #f2b45f55}
+#wallet{background:#161631;border:1px solid #64507c;border-radius:40px;padding:8px 16px;color:#ffda71;font-size:20px;font-weight:bold;font-variant-numeric:tabular-nums}
+small,#rate{font-size:13px;color:#92ebcd}
+.coin{display:inline-block;width:.88em;height:.88em;background:#ffbd38;border:2px solid #ffeb92;box-shadow:inset 0 0 0 2px #e39121;border-radius:50%;vertical-align:-.04em}
+#forest{position:relative;border:1px solid #736099;border-radius:24px;overflow:hidden;background:linear-gradient(#21174d,#7963a6 48%,#194457 73%,#102237)}
+#art{position:absolute;width:100%;height:100%;inset:0}
+#band{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(68px,8vw,95px) 7% 22px;gap:14px 0}
+.spot{height:clamp(95px,12vw,154px);display:grid;place-items:center;position:relative;background:none;border:none;padding:0;align-content:end}
+.spot:before{content:"";position:absolute;bottom:16px;width:76%;height:25%;border-radius:50%;background:radial-gradient(ellipse,#41978299,#154653aa);box-shadow:0 3px 0 #172844,inset 0 2px 3px #7afbd580}
+.spot svg{height:clamp(65px,9vw,122px);max-width:100%;transform-origin:bottom;animation:bob .375s ease-in-out infinite alternate;filter:drop-shadow(0 3px 5px #08132a)}
+.spot span{position:relative;font-size:clamp(10px,1.3vw,14px);padding:3px 8px;background:#101432dc;border-radius:14px}
+.empty{color:#acffdf99;font-size:23px;align-content:end;padding-bottom:21px}
+.empty i{z-index:1;font-style:normal}
+.quiet svg,.paused .spot svg{animation-play-state:paused}
+.quiet svg{opacity:.65}
+@keyframes bob{to{transform:translateY(-5%) scale(.98,1.04)}}
+@keyframes glow{to{opacity:.2;transform:translateY(-9px)}}
+.spark{animation:glow 2s infinite alternate}
+#message{text-align:center;color:#caffec;margin:12px 0;font-size:15px}
+#shopPanel{background:repeating-linear-gradient(177deg,#ffffff03 0 3px,transparent 4px 13px),linear-gradient(#593647,#332239);border:2px solid #986549;border-radius:21px;padding:14px;box-shadow:inset 0 2px #edbd7b70}
+h2{font-size:23px}
+#shop{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:12px}
+.card{background:#241b33cc;border:1px solid #966951;border-radius:14px;padding:6px 2px 9px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;min-width:0}
+.card svg{width:86%;max-width:93px}
+.card small{color:#e0c9ed;font-size:12px}
+.price{background:#ffd57e;color:#452636;padding:5px;border-radius:15px;width:90%;margin-top:4px}
+.card:disabled{cursor:default}
+.card:disabled .price{background:#46364b;color:#ffe4ad}
+.card.owned .price{background:#17504e;color:#a9ffdb}
+footer{margin-top:14px}
+#save{color:#ffcb8f}
+@media(max-width:900px){#shop{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:580px){#band{padding-inline:1%}.spot span{padding:3px}.card{font-size:12px}.card small{font-size:11px}#shopPanel{padding:9px}#shop{gap:4px}#wallet{font-size:16px}nav{font-size:12px}nav button{padding:6px 9px}}
+@media(max-width:355px){#shop{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.spark,.spot svg{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="fromscratch.html">← Calling All Villains</a><a href="index.html">Resume</a><button id="sound">♫ Sound on</button></nav>
+<header><h1>Enchanted Echoes</h1><div id="wallet"><i class="coin"></i> <span id="coins"></span> <span id="rate"></span></div></header>
+<section id="forest" aria-label="Your forest ensemble">
+<svg id="art" viewBox="0 0 1100 420" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<radialGradient id="halo"><stop stop-color="#fffec3"/><stop offset="1" stop-color="#dbcaff" stop-opacity="0"/></radialGradient>
+<radialGradient id="grass"><stop stop-color="#368f86"/><stop offset="1" stop-color="#10243a"/></radialGradient>
+<g id="pine"><path d="M0 0L-40 95 -23 88 -60 158 -33 145 -84 228 -8 210 -10 280 10 280 8 210 84 228 33 145 60 158 23 88 40 95Z"/></g>
+<g id="shroom"><path d="M-7 0Q0 -18 -5 -32H6L10 0Z" fill="#ffd6ff"/><path d="M-28 -24Q-5 -73 27 -29Q13 -17 -28 -24" fill="#ef80ca"/><circle cy="-37" r="5" fill="#fff4dc"/><circle cx="-14" cy="-31" r="3" fill="white"/></g>
+</defs>
+<circle cx="550" cy="58" r="112" fill="url(#halo)"/>
+<path d="M566 24A36 36 0 1 0 584 78A33 33 0 0 1 566 24" fill="#fff2bc"/>
+<g id="trees"></g>
+<ellipse cx="550" cy="412" rx="700" ry="212" fill="url(#grass)"/>
+<g id="edges"></g><g id="lights"></g>
+</svg>
+<div id="band"></div>
+</section>
+<p id="message" role="status">Choose a creature in the shop to start the song and earn coins.</p>
+<section id="shopPanel">
+<div class="row"><h2>Creature shop</h2><small id="count"></small></div>
+<div id="shop"></div>
+</section>
+<footer><span>Tap a forest creature to mute or unmute its part. Coins keep coming.</span><span id="save"></span><button id="reset">Restart</button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const creatures=[
+ ['Mossbun','Bass',30,1,'#8dd87a'],
+ ['Emberfox','Drums',40,1,'#ff9354'],
+ ['Moonowl','Flute',50,2,'#b28afa'],
+ ['Aquaphin','Marimba',100,3,'#42cded'],
+ ['Bloomdeer','Harp',200,5,'#ff9dc0'],
+ ['Stardust','Chimes',350,8,'#8aa6ff'],
+ ['Crystail','Piano',600,12,'#78e1d2'],
+ ['Aurorix','Melody',1000,20,'#ed84ef']
+];
+// Draw three layers of evergreens and two mirrored forest borders.
+for(let layer=0;layer<3;layer++){
+ for(let x=0;x<=1100;x+=43+layer*27){
+  const h=65+Math.random()*80+layer*39+Math.abs(x-550)*.13;
+  $('trees').innerHTML+='<use href="#pine" fill="'+['#554683','#313667','#15294b'][layer]+'" transform="translate('+x+' '+(295+layer*22-h)+') scale('+h/275+')"/>';
+ }
+}
+for(const transform of ['','translate(1100 0) scale(-1 1)']){
+ $('edges').innerHTML+='<g transform="'+transform+'"><path fill="#101932" d="M0 0H380Q299 37 161 30L105 76 63 172Q28 330 120 420H0Z"/><path fill="#222449" d="M0 0H250Q168 15 113 45L48 113Z"/><path fill="none" stroke="#235061" stroke-width="6" d="M110 42Q175 180 214 18M215 18Q267 118 308 5"/><use href="#shroom" transform="translate(46 390) rotate(-14)"/><use href="#shroom" transform="translate(83 402) scale(.65)"/></g>';
+}
+let lights='';
+for(let i=0;i<106;i++) lights+='<circle class="spark" style="animation-delay:-'+Math.random()*4+'s" cx="'+Math.random()*1100+'" cy="'+Math.random()*420+'" r="'+(1+Math.random()*2)+'" fill="'+(i%2?'#fff499':'#88ffdf')+'"/>';
+$('lights').innerHTML=lights;
+
+// Each portrait has its own silhouette, markings and crown.
+function portrait(i){
+ const c=creatures[i][4];
+ const pair=shape=>shape+'<g transform="translate(120 0) scale(-1 1)">'+shape+'</g>';
+ const ears=[
+ '<ellipse cx="38" cy="32" rx="12" ry="28" transform="rotate(-19 38 32)"/><path stroke="#ffd3ac" stroke-width="7" d="M34 20L40 39"/>',
+ '<path d="M26 59L16 12Q44 17 50 42Z"/><path fill="#733456" d="M28 40L24 22 41 36Z"/>',
+ '<path d="M23 52L16 21 52 37Z"/><path fill="#7650be" d="M29 88Q2 73 23 53L40 74Z"/>',
+ '<path d="M31 70Q9 68 6 39L20 45 16 25 46 49Z"/><path fill="#94fff2" d="M36 43Q20 0 44 16L50 34Z"/>',
+ '<path stroke="#ffcf81" fill="none" stroke-width="6" d="M45 42Q23 22 36 7M32 26L20 16"/><ellipse cx="27" cy="44" rx="17" ry="9" transform="rotate(30 27 44)"/>',
+ '<path d="M23 54L28 13 53 38Z"/><path fill="#ffd2fb" d="M31 81Q5 85 5 54L18 60 15 47 38 65Z"/>',
+ '<path d="M19 66L15 46 24 49 25 11 53 38Z"/><path fill="#447baf" d="M31 38L30 23 43 35Z"/>',
+ '<path fill="#ffc575" d="M35 43Q14 33 24 5Q31 25 49 25Z"/><path fill="#64e7d7" d="M30 94L4 83 13 72 3 44Q31 42 41 78Z"/>'
+ ];
+ const crowns=[
+ '<path fill="#338d53" d="M60 37Q35 30 45 18Q60 17 60 37Q62 12 82 20Q79 36 60 37"/>',
+ '<path fill="#ffe183" d="M60 46Q42 39 63 18L64 30 71 27Q73 39 60 46"/>',
+ '<path fill="#ffe488" d="M62 28A10 10 0 1 0 72 39Q58 42 62 28"/>',
+ '<path fill="#fff" d="M60 23Q43 45 60 44Q77 45 60 23"/>',
+ pair('<path stroke="#ff5c90" stroke-width="9" d="M34 29L45 39M34 39L45 29"/><circle cx="39" cy="34" r="5" fill="#fff69e"/>'),
+ '<path fill="#fff499" d="M60 20L64 30 75 31 67 39 69 49 60 43 51 49 53 39 45 31 56 30Z"/>',
+ '<path fill="#baffff" d="M60 13L72 30 60 46 48 30Z"/><path fill="#6b8fe9" d="M60 13L72 30 60 46Z"/>',
+ '<path fill="none" stroke="#ffdc80" stroke-width="6" d="M40 33Q60 1 80 33"/><path fill="none" stroke="#7efcec" stroke-width="5" d="M44 36Q60 11 76 36"/>'
+ ];
+ return `<svg viewBox="0 0 120 110" aria-hidden="true"><g fill="${c}" stroke="#352047" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ ${pair(ears[i])}
+ <ellipse cx="60" cy="81" rx="29" ry="24"/>
+ <ellipse cx="60" cy="85" rx="18" ry="16" fill="#fff3ce" stroke="none"/>
+ ${pair('<ellipse cx="42" cy="99" rx="12" ry="7"/>')}
+ <rect x="23" y="30" width="74" height="54" rx="27"/>
+ <g stroke="none">${crowns[i]}
+ ${pair(`<ellipse cx="43" cy="61" rx="${i===2?18:12}" ry="${i===2?18:11}" fill="#fff5de" opacity="${i===2||i===1?1:.32}"/><ellipse cx="44" cy="58" rx="6" ry="8" fill="#231937"/><circle cx="46" cy="55" r="2.6" fill="white"/><ellipse cx="35" cy="69" rx="6" ry="3" fill="#fd8297"/>`)}
+ </g><path fill="${i===2?'#ffbd43':'#382443'}" d="M56 65H64L60 70Z"/>
+ <path fill="none" stroke-width="2" d="M53 72Q56 76 60 71Q64 76 67 72"/></g></svg>`;
+}
+// One shared clock keeps all eight parts in time at 80 beats per minute.
+let audio,master,nextBeat,step=0;
+function startAudio(){
+ if(!state.sound)return;
+ try{
+  if(!audio){
+   audio=new AudioContext();
+   master=audio.createGain();
+   master.gain.value=.55;
+   master.connect(audio.destination);
+   nextBeat=audio.currentTime+.05;
+   setInterval(schedule,40);
+  }
+  audio.resume().catch(()=>{$('message').textContent='Tap Sound to retry audio.'});
+  schedule();
+ }catch{$('message').textContent='Audio unavailable. You can still collect creatures.'}
+}
+function tone(time,midi,type,duration,level,drum=false){
+ const osc=audio.createOscillator(),env=audio.createGain();
+ osc.type=type;
+ osc.frequency.setValueAtTime(440*2**((midi-69)/12),time);
+ if(drum)osc.frequency.exponentialRampToValueAtTime(48,time+.12);
+ env.gain.setValueAtTime(0,time);
+ env.gain.linearRampToValueAtTime(level,time+.014);
+ env.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ osc.connect(env).connect(master);
+ osc.start(time);osc.stop(time+duration+.02);
+}
+function schedule(){
+ if(audio.state!=='running'||!state.sound)return;
+ if(nextBeat<audio.currentTime)nextBeat=audio.currentTime+.02;
+ while(nextBeat<audio.currentTime+.13){
+  const t=nextBeat,b=step%8,bar=Math.floor(step/8),root=[48,45,41,43][bar];
+  const chord=[root+12,root+(bar===1?15:16),root+19,root+24];
+  const play=i=>state.owned.includes(i)&&!state.muted.includes(i);
+  if(play(0)&&b%4===0)tone(t,root,'triangle',1.2,.26);
+  if(play(1)&&b%2===0)tone(t,b%4===0?49:67,'sine',.25,.29,true);
+  if(play(2)&&b%2===0)tone(t,chord[[1,2,3,2][b/2]],'sine',.85,.14);
+  if(play(3)&&b%2)tone(t,chord[(b-1)/2],'triangle',.32,.15);
+  if(play(4))tone(t,chord[[0,1,2,3,2,1,2,1][b]]+12,'sine',.55,.077);
+  if(play(5)&&(b===0||b===5))tone(t,chord[b?2:1]+12,'sine',1.6,.085);
+  if(play(6)&&(b===0||b===4))chord.slice(0,3).forEach(n=>tone(t,n,'triangle',1.35,.076));
+  if(play(7)&&b!==3&&b!==7)tone(t,[76,79,81,79,76,74,72,74,72,76,79,81,79,76,72,69,69,72,76,72,77,76,72,69,71,74,79,81,79,74,71,74][step],'triangle',.62,.14);
+  step=(step+1)%32;nextBeat+=.375;
+ }
+}
+
+const key='enchantedEchoes.v1';
+const initial=()=>({coins:120,owned:[],muted:[],sound:true});
+let state=initial();
+try{
+ const data=JSON.parse(localStorage.getItem(key));
+ if(data&&Number.isSafeInteger(data.coins)&&data.coins>=0&&
+ [data.owned,data.muted].every(a=>Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&creatures[i]))&&typeof data.sound==='boolean')state=data;
+}catch{}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state))}
+ catch{$('save').textContent='Progress saves are unavailable in this browser.'}
+}
+function income(){return state.owned.reduce((sum,i)=>sum+creatures[i][3],0)}
+function update(){
+ $('coins').textContent=state.coins.toLocaleString();
+ $('rate').textContent=' +'+income()+'/sec';
+ $('count').textContent=state.owned.length+' / 8 collected';
+ creatures.forEach(([name,part,cost],i)=>{
+  const button=$('buy'+i),owned=state.owned.includes(i);
+  button.disabled=owned||state.coins<cost;
+  button.classList.toggle('owned',owned);
+  button.querySelector('.price').innerHTML=owned?'✓ Owned':'<i class="coin"></i> '+cost;
+ });
+}
+function drawBand(){
+ $('band').innerHTML=creatures.map(([name,part],i)=>{
+  if(!state.owned.includes(i))return '<div class="spot empty" aria-hidden="true"><i>✧</i></div>';
+  const muted=state.muted.includes(i);
+  return `<button class="spot ${muted?'quiet':''}" data-id="${i}" aria-label="${muted?'Unmute':'Mute'} ${name}’s ${part}">${portrait(i)}<span>${muted?'×':'♫'} ${name}</span></button>`;
+ }).join('');
+ $('sound').textContent=state.sound?'♫ Sound on':'Sound off';
+ $('sound').setAttribute('aria-pressed',state.sound);
+ $('forest').classList.toggle('paused',!state.sound);
+ update();
+}
+$('shop').innerHTML=creatures.map(([name,part,cost,rate],i)=>
+ `<button class="card" id="buy${i}" data-id="${i}">${portrait(i)}${name}<small>${part}</small><small>+${rate}/sec</small><span class="price"></span></button>`).join('');
+let lastTick=performance.now();
+function earn(){
+ const seconds=Math.floor((performance.now()-lastTick)/1000);
+ if(seconds<1)return;
+ lastTick+=seconds*1000;
+ if(income()){
+  state.coins+=seconds*income();update();save();
+ }
+}
+$('shop').onclick=e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ earn();
+ const i=Number(button.dataset.id),[name,part,cost]=creatures[i];
+ if(state.coins<cost||state.owned.includes(i))return;
+ if(!state.owned.length)lastTick=performance.now();
+ state.coins-=cost;state.owned.push(i);
+ $('message').textContent=state.owned.length===8?'✦ All eight collected! Your forest ensemble is complete. ✦':name+' joined the forest on '+part.toLowerCase()+'!';
+ drawBand();save();startAudio();
+};
+$('band').onclick=e=>{
+ const button=e.target.closest('button');
+ if(!button)return;
+ const i=Number(button.dataset.id);
+ state.muted=state.muted.includes(i)?state.muted.filter(n=>n!==i):[...state.muted,i];
+ drawBand();save();startAudio();
+ $('band').querySelector('[data-id="'+i+'"]').focus({preventScroll:true});
+};
+$('sound').onclick=()=>{
+ if(state.sound&&state.owned.length&&(!audio||audio.state!=='running')){
+  startAudio();$('sound').textContent='♫ Sound on';return;
+ }
+ state.sound=!state.sound;
+ if(master)master.gain.setTargetAtTime(state.sound?.55:0,audio.currentTime,.015);
+ if(state.sound)startAudio();
+ drawBand();save();
+};
+$('reset').onclick=()=>{
+ if(!confirm('Restart with 120 coins? This clears your creatures and coins.'))return;
+ state=initial();lastTick=performance.now();step=0;
+ if(master)master.gain.value=.55;
+ $('message').textContent='Choose a creature to begin again.';
+ drawBand();save();
+};
+drawBand();
+if(state.owned.length){
+ $('message').textContent=state.owned.length===8?'✦ All eight collected! Your forest ensemble is complete. ✦':'Welcome back! Your creatures are earning coins.';
+ if(state.sound)$('sound').textContent='▶ Play music';
+}
+setInterval(earn,250);
+</script>
+</body>
+</html>
