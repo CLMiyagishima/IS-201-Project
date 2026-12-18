@@ -54,3 +54,32 @@ img, iframe {
 a[href="#tableau"] {
     font-size: 40px;
 }
+
+.villains, .episode, .smg4 {
+    margin: 20px;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.villains {
+    background-color: aliceblue;
+}
+
+.episode {
+    background-color: steelblue;
+    color: white;
+    padding: 30px;
+}
+
+.smg4 {
+    background-color: rgb(185, 242, 250);
+}
+
+.villains img, .smg4 img, .episode iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+.episode iframe {
+    aspect-ratio: 16 / 9;
+}
