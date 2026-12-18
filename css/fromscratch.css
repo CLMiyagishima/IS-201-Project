@@ -1,0 +1,56 @@
+.centered-list {
+    width: fit-content;
+    margin: 1rem auto;
+    text-align: left;
+}
+
+body{background-color:lightblue
+}
+
+body {
+    font-family: 'Lora', serif;
+    color: rgb(19, 19, 158)
+}
+
+h1, h2, h3, nav {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 800;
+}
+
+nav {
+    text-align: right;
+    padding: 20px;
+}
+
+nav a {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 0.80rem;
+    font-weight: 800;
+    letter-spacing: 0.0625em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: darkblue;
+    margin: 0 15px;
+}
+
+nav a:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+h1,h2,h3,body {
+    text-align: center;
+}
+
+img, iframe {
+    display: block;
+    margin: 0 auto;
+}
+
+.tableauPlaceholder {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a[href="#tableau"] {
+    font-size: 40px;
+}
